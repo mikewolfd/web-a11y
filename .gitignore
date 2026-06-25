@@ -1,0 +1,10 @@
+# Harness runtime artifacts (generated when the harness runs against a target project)
+.a11y/
+auth.json
+*.log
+
+# Node (only if harness deps are ever installed in-place)
+node_modules/
+
+# macOS
+.DS_Store

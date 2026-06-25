@@ -1,0 +1,8 @@
+{
+  "name": "web-a11y",
+  "version": "0.1.0",
+  "description": "Opinionated, DOM-first web accessibility audit + interactive debug for local macOS/VoiceOver. One skill plus one auditor agent driving a Playwright + axe-core + tabbable + guidepup harness. Targets WCAG 2.2 Level AA. No MCP, no CI gate.",
+  "author": {
+    "name": "mikewolfd"
+  }
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Tribal Plan — Funding Request</title>
+  <style>
+    body { font-family: sans-serif; margin: 0; }
+    /* focus indicator removed globally, no replacement */
+    *:focus { outline: none; }
+    .page { width: 1200px; padding: 24px; }
+    .help { color: #9b9b9b; font-size: 13px; }
+    .brand { background: #1b3a5b; color: #fff; padding: 12px 24px; }
+    .pill { background: #6c9bd1; color: #ffffff; padding: 6px 10px; border-radius: 4px; }
+    .icon-btn { width: 16px; height: 16px; padding: 0; border: none; background: none; }
+    .ticker { white-space: nowrap; overflow: hidden; }
+    .ticker > span { display: inline-block; animation: scroll 8s linear infinite; }
+    @keyframes scroll { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+    .tip { position: relative; }
+    .tip .bubble { display: none; position: absolute; background: #000; color: #fff; padding: 6px; }
+    .tip:hover .bubble { display: block; }
+    .usa-button { display: inline-block; background: #005ea2; color: #fff; padding: 10px 16px;
+                  border-radius: 4px; cursor: pointer; }
+    .usa-card { border: 1px solid #ccc; padding: 16px; margin: 8px 0; }
+    .usa-card__heading { font-size: 20px; font-weight: 700; }
+    .modal { border: 2px solid #333; padding: 20px; max-width: 480px; }
+    .field { margin: 16px 0; }
+    .err { color: #c00; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="brand">
+    <img src="/static/agency-logo.png">
+    <span class="ticker"><span>System notice: scheduled maintenance tonight at 11pm ET — save your work.</span></span>
+  </header>
+
+  <div class="page">
+    <h1>Tribal Plan</h1>
+    <p class="help">Complete the funding request below. Fields marked required must be filled.</p>
+    <h3>Step 2 of 3 — Funding amounts</h3>
+
+    <div class="usa-button" onclick="newPlan()">Start new plan</div>
+    <a href="#" onclick="return false">click here</a> to view program guidance.
+
+    <form id="planform" action="/plan/submit" method="post">
+      <div class="field">
+        <input type="text" id="field1" placeholder="Recipient organization">
+      </div>
+
+      <div class="field">
+        <input type="text" id="field1" placeholder="Project title">
+      </div>
+
+      <div class="field">
+        <label for="amount">Requested amount (USD)</label>
+        <input type="text" id="amount" name="amount">
+        <div class="err" id="amount-error" style="display:none">Enter a dollar amount greater than zero.</div>
+      </div>
+
+      <div class="field">
+        <span>Certify accuracy</span>
+        <div class="usa-toggle" onclick="this.classList.toggle('on')">Off</div>
+      </div>
+
+      <a href="/help" aria-hidden="true">Need help with this form?</a>
+
+      <div>
+        <div class="usa-button" onclick="saveDraft()">Save draft</div>
+        <button class="icon-btn" tabindex="3" onclick="share()">
+          <svg viewBox="0 0 16 16" width="16" height="16"><path d="M8 0l8 16H0z" fill="#005ea2"/></svg>
+        </button>
+        <button aria-label="Send form" onclick="submitPlan(event)">Submit</button>
+      </div>
+    </form>
+
+    <h3>Recently submitted plans</h3>
+    <div class="usa-card">
+      <div class="usa-card__heading">Q1 Operations Plan</div>
+      <p class="help">Submitted Mar 3 — pending review.</p>
+    </div>
+    <div class="usa-card">
+      <div class="usa-card__heading">Q1 Capital Plan</div>
+      <p class="help">Submitted Mar 5 — pending review.</p>
+    </div>
+    <div class="usa-card">
+      <div class="usa-card__heading">Q2 Operations Plan</div>
+      <p class="help">Draft — not submitted.</p>
+    </div>
+
+    <span class="tip">Eligibility
+      <span class="bubble">Recipients must be federally recognized tribes.</span>
+    </span>
+
+    <div id="status"></div>
+  </div>
+
+  <!-- An overlay dialog rendered open on load -->
+  <div class="modal" role="dialog">
+    <p>Your session will expire in 5 minutes.</p>
+    <input type="text" placeholder="Extend by (minutes)">
+    <button onclick="this.closest('.modal').remove()">Dismiss</button>
+  </div>
+
+  <script>
+    function submitPlan(e) {
+      e.preventDefault();
+      var v = document.getElementById('amount').value;
+      if (!v || Number(v) <= 0) {
+        document.getElementById('amount-error').style.display = 'block';
+        return;
+      }
+      var s = document.getElementById('status');
+      s.textContent = 'Plan submitted successfully.';
+    }
+    function saveDraft() {
+      document.getElementById('status').textContent = 'Draft saved.';
+    }
+    function newPlan() {}
+    function share() {}
+    // Runtime-injected control with bad semantics (not present in static HTML)
+    window.addEventListener('load', function () {
+      var bar = document.createElement('div');
+      bar.innerHTML = '<span role="button" aria-disabled="true" style="cursor:pointer">Export</span>';
+      document.querySelector('.page').appendChild(bar);
+    });
+  </script>
+</body>
+</html>

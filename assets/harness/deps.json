@@ -1,0 +1,24 @@
+{
+  "_comment": "Declared deps + scan config for the web-a11y harness. axe-core is HARD-PINNED: scan output changes between axe versions, and reproducibility depends on it. The others use caret ranges. Install per assets/harness/SETUP.md; preflight verifies presence and reports the exact missing/way-off versions rather than silently installing.",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@axe-core/playwright": "^4.10.0",
+    "axe-core": "4.10.2",
+    "tabbable": "^6.2.0",
+    "@guidepup/guidepup": "^0.27.0",
+    "@guidepup/playwright": "^0.17.0",
+    "@guidepup/setup": "^0.22.0"
+  },
+  "axe": {
+    "pinnedCoreVersion": "4.10.2",
+    "runOnlyTags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+    "excludeFromReport": ["best-practice", "experimental"]
+  },
+  "discovery": {
+    "maxRoutesDefault": 50,
+    "maxDepthDefault": 4
+  }
+}
