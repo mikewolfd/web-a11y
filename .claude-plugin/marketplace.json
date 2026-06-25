@@ -1,0 +1,17 @@
+{
+  "name": "web-a11y",
+  "owner": {
+    "name": "mikewolfd",
+    "url": "https://github.com/mikewolfd"
+  },
+  "metadata": {
+    "description": "Self-hosting marketplace for web-a11y — a DOM-first web accessibility audit + debug plugin (WCAG 2.2 AA)."
+  },
+  "plugins": [
+    {
+      "name": "web-a11y",
+      "source": "./",
+      "description": "Opinionated DOM-first web accessibility audit + debug — WCAG 2.2 AA via axe-core + tabbable + guidepup, macOS/VoiceOver."
+    }
+  ]
+}
